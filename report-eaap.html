@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Various Kinds of Position Papers — Presentation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%237c3aed'/%3E%3Ctext x='50' y='58' font-size='48' text-anchor='middle' fill='white' font-family='Arial, Helvetica, sans-serif'%3EP%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg: #0f172a;
+      --fg: #f8fafc;
+      --accent: #7c3aed;
+      --max-width: 1100px;
+      --slide-pad: 48px;
+      font-family: 'Poppins', Inter, ui-sans-serif, system-ui;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      background:var(--bg);
+      color:var(--fg);
+      overflow:auto; /* allow scrolling */
+    }
+    .stage{
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      box-sizing:border-box
+    }
+    .deck{
+      width:100%;
+      max-width:var(--max-width);
+      height:80vh;
+      overflow:hidden;
+      border-radius:20px;
+      box-shadow:0 12px 35px rgba(0,0,0,.6);
+      position:relative;
+      background:#111827
+    }
+
+    .slides{
+      height:100%;
+      display:flex;
+      transition:transform .8s cubic-bezier(.19,1,.22,1)
+    }
+    .slide{
+      min-width:100%;
+      height:auto;              /* allow dynamic height */
+      min-height:100%;          /* at least full viewport */
+      overflow-y:auto;          /* scroll inside slide */
+      box-sizing:border-box;
+      padding:var(--slide-pad);
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start; /* align content to top */
+      gap:18px;
+      position:relative;
+      color:white
+    }
+    .container{
+      background:rgba(0,0,0,.35);
+      padding:28px;
+      border-radius:16px;
+      backdrop-filter:blur(8px);
+      animation:fadeInUp .8s ease both
+    }
+
+    h1{font-size:44px;margin:0;letter-spacing:-0.02em;font-weight:700}
+    h2{font-size:22px;margin:6px 0;opacity:.95;font-weight:500}
+    p, li{font-size:18px;line-height:1.55}
+
+    .controls{
+      position:absolute;
+      left:20px;
+      right:20px;
+      bottom:16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between
+    }
+    .dots{display:flex;gap:10px}
+    .dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:.3s}
+    .dot.active{background:var(--accent);transform:scale(1.2)}
+    .nav{display:flex;gap:10px}
+    button.btn{background:rgba(255,255,255,.1);border:0;padding:10px 16px;border-radius:12px;color:var(--fg);cursor:pointer;font-weight:500}
+    button.btn:hover{background:var(--accent);color:white;box-shadow:0 4px 15px rgba(124,58,237,.4)}
+
+    .progress{height:8px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;flex:1;margin:0 14px}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#06b6d4);width:0%;transition:width .5s ease}
+
+    .slide.s-0{background:linear-gradient(120deg,#1a1a2e,#16213e);} 
+    .slide.s-1{background:linear-gradient(135deg,#232526,#414345);} 
+    .slide.s-2{background:linear-gradient(135deg,#654ea3,#eaafc8);} 
+    .slide.s-3{background:linear-gradient(135deg,#396afc,#2948ff);} 
+    .slide.s-4{background:linear-gradient(135deg,#56ab2f,#a8e063);} 
+    .slide.s-5{background:linear-gradient(135deg,#ff512f,#dd2476);} 
+    .slide.s-6{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);} 
+    .slide.s-7{background:linear-gradient(135deg,#1a2980,#26d0ce);} 
+    .slide.s-8{background:linear-gradient(135deg,#000428,#004e92);} 
+    .slide.s-9{background:linear-gradient(135deg,#141e30,#243b55);} 
+
+    .big-num{
+      position:absolute;
+      right:28px;
+      top:20px;
+      font-size:110px;
+      font-weight:700;
+      opacity:.07;
+      pointer-events:none
+    }
+
+    @media (max-width:700px){
+      h1{font-size:28px}
+      h2{font-size:18px}
+      .big-num{font-size:70px}
+      .deck{height:85vh}
+      .container{padding:18px}
+    }
+
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="deck">
+      <div class="slides" id="slides">
+        <section class="slide s-0"><div class="container"><h1>Various Kinds of Position Papers</h1><h2>Understanding Their Types and Purpose</h2><p style="margin-top:14px">Presented by: <strong id="presenter">Group 7</strong></p></div><div class="big-num">1</div></section>
+        <section class="slide s-1"><div class="container"><h1>Introduction</h1><h2>What is a Position Paper?</h2><p>A written document presenting an opinion on a specific issue — supported by facts, evidence, and logical reasoning.</p><h2>Purpose:</h2><p>To persuade, inform, and take a stand on an issue.</p></div><div class="big-num">2</div></section>
+        <section class="slide s-2"><div class="container"><h1>Main Types of Position Papers</h1><ol><li>One-sided Position Paper</li><li>Two-sided Position Paper</li><li>Policy-based Position Paper</li><li>Problem-Solution Position Paper</li><li>Cause-and-Effect Position Paper</li></ol></div><div class="big-num">3</div></section>
+        <section class="slide s-3"><div class="container"><h1>One-Sided Position Paper</h1><h2>Definition</h2><p>Focuses on only one side of an argument.</p><h2>Features:</h2><ul><li>Strong persuasive tone</li><li>Presents arguments for or against a topic</li></ul><h2>Example:</h2><p>“Social media has more negative than positive effects on teenagers.”</p></div><div class="big-num">4</div></section>
+        <section class="slide s-4"><div class="container"><h1>Two-Sided Position Paper</h1><h2>Definition:</h2><p>Discusses both sides but supports one side strongly.</p><h2>Features:</h2><ul><li>Presents counterarguments</li><li>Refutes opposing views</li></ul><h2>Example:</h2><p>“Although some believe AI will replace jobs, it creates more opportunities in tech industries.”</p></div><div class="big-num">5</div></section>
+        <section class="slide s-5"><div class="container"><h1>Policy-Based Position Paper</h1><h2>Definition:</h2><p>Argues for or against a policy or law.</p><h2>Features:</h2><p>Proposes changes or supports existing rules.</p><h2>Example:</h2><p>“The government should implement stricter cybercrime laws to protect users.”</p></div><div class="big-num">6</div></section>
+        <section class="slide s-6"><div class="container"><h1>Problem-Solution Position Paper</h1><h2>Definition:</h2><p>Identifies a problem and suggests a clear solution.</p><h2>Features:</h2><p>Emphasizes practicality and benefits of the solution.</p><h2>Example:</h2><p>“To reduce plastic pollution, banning single-use plastics is necessary.”</p></div><div class="big-num">7</div></section>
+        <section class="slide s-7"><div class="container"><h1>Cause-and-Effect Position Paper</h1><h2>Definition:</h2><p>Focuses on reasons (causes) and results (effects) of an issue.</p><h2>Features:</h2><p>Explains why an issue happens and its consequences.</p><h2>Example</h2><p>“Climate change is caused by greenhouse gas emissions, leading to global warming.”</p></div><div class="big-num">8</div></section>
+        <section class="slide s-8"><div class="container"><h1>Key Elements of a Good Position Paper</h1><ul><li>Clear thesis statement</li><li>Strong evidence and references</li><li>Logical organization</li><li>Counterarguments with rebuttals</li><li>Formal tone and style</li></ul></div><div class="big-num">9</div></section>
+        <section class="slide s-9"><div class="container"><h1>Conclusion</h1><p>Position papers help shape opinions and influence decisions.</p><p>Different types serve different purposes. Choose the type that fits your topic and goal.</p><h2>References:</h2><p style="font-size:15px;opacity:.9">List of books, articles, and credible sources used.</p></div><div class="big-num">10</div></section>
+      </div>
+      <div class="controls">
+        <div class="nav">
+          <button class="btn" id="prev">◀ Prev</button>
+          <div class="progress"><i id="progressBar"></i></div>
+          <button class="btn" id="next">Next ▶</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="dots" id="dots"></div>
+          <button class="btn" id="print">Export PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const slidesEl=document.getElementById('slides');
+      const slides=[...document.querySelectorAll('.slide')];
+      const dotsWrap=document.getElementById('dots');
+      const prev=document.getElementById('prev');
+      const next=document.getElementById('next');
+      const progress=document.getElementById('progressBar');
+      const printBtn=document.getElementById('print');
+      const presenter=document.getElementById('presenter');
+
+      presenter.addEventListener('click',()=>{
+        const name=prompt('Enter presenter name:',presenter.textContent.trim());
+        if(name!=null) presenter.textContent=name||'[Your Name]';
+      });
+
+      let idx=0;
+      function update(){
+        slidesEl.style.transform=`translateX(-${idx*100}%)`;
+        document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===idx));
+        progress.style.width=((idx+1)/slides.length*100)+'%';
+      }
+
+      slides.forEach((s,i)=>{
+        const d=document.createElement('div');
+        d.className='dot'+(i===0?' active':'');
+        d.title=`Slide ${i+1}`;
+        d.onclick=()=>{idx=i;update();};
+        dotsWrap.appendChild(d);
+      });
+
+      prev.onclick=()=>{idx=Math.max(0,idx-1);update();};
+      next.onclick=()=>{idx=Math.min(slides.length-1,idx+1);update();};
+
+      window.addEventListener('keydown',e=>{
+        if(e.key==='ArrowRight') next.click();
+        if(e.key==='ArrowLeft') prev.click();
+      });
+
+      printBtn.onclick=()=>{
+        const style=document.createElement('style');
+        style.innerHTML=`@media print{body{background:white;color:black} .deck{box-shadow:none} .slide{page-break-after:always;height:auto;min-height:0;color:black} .controls{display:none}}`;
+        document.head.appendChild(style);
+        window.print();
+      };
+
+      update();
+    })();
+  </script>
+</body>
+</html>
